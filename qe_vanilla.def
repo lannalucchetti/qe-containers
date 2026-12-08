@@ -1,0 +1,42 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    Description "Quantum ESPRESSO 7.6"
+
+# %environment
+  #  export QE_ROOT=/opt/qe
+  #  export PATH=/opt/qe/bin:/opt/wannier90-dlwf:${PATH:-}
+  #  export LD_LIBRARY_PATH=/opt/qe/lib:/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}
+  #  export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH:-}
+  #  export LANG=C.UTF-8
+  #  export LC_ALL=C.UTF-8
+  #  export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}
+  #  export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
+  #  export OMP_PROC_BIND=${OMP_PROC_BIND:-spread}
+  #  export OMP_PLACES=${OMP_PLACES:-cores}
+
+%post
+    set -eu
+    export DEBIAN_FRONTEND=noninteractive
+    export TZ=UTC
+    export SOURCE_DIR=/opt/src
+
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        ca-certificates git pkg-config \
+        build-essential wget \
+        openmpi-bin libopenmpi-dev \
+        gfortran libopenblas-dev liblapack-dev
+
+    mkdir -p "$SOURCE_DIR"
+    cd "$SOURCE_DIR"
+    wget https://gitlab.com/QEF/q-e/-/archive/qe-7.6/q-e-qe-7.6.tar.gz
+    tar -zxvf q-e-qe-7.6.tar.gz
+    cd q-e-qe-7.6
+
+    # ./configure
+    # make all
+
+    # ldconfig
+    # apt-get clean
