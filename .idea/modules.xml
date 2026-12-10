@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/pymbd.iml" filepath="$PROJECT_DIR$/.idea/pymbd.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/qe-containers.iml" filepath="$PROJECT_DIR$/.idea/qe-containers.iml" />
     </modules>
   </component>

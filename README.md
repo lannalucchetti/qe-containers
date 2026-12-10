@@ -1,8 +1,10 @@
 # qe-containers
 
-To build: `apptainer build --fakeroot --sandbox ./qe_vanilla qe_vanilla.def` (or `apptainer build --fakeroot qe_vanilla.sif qe_vanilla.def` for a non-writable container that's a single "sif" file)
+To build: `apptainer build --fakeroot --sandbox ./qe_vanilla qe_vanilla.def (or `apptainer build --fakeroot qe_vanilla.sif qe_vanilla.def` for a non-writable container that's a single "sif" file)
 
-To run inside the container: `apptainer shell --writable --fakeroot ./qe_vanilla`. `--fakeroot is only needed if you need to run commands that require `sudo` inside the container, for example `apt install`. `--writable` only works with sandbox container, not with a `.sif` file, and is needed if you want to make any changes while inside the container (otherwise you'll get an error about a read-only filesystem).
+Currently, it is installing QE in SOURCE_DIR=/opt/src
+
+To run inside the container: `apptainer shell --writable --fakeroot ./qe_vanilla`. `--fakeroot` is only needed if you need to run commands that require `sudo` inside the container, for example `apt install`. `--writable` only works with sandbox container, not with a `.sif` file, and is needed if you want to make any changes while inside the container (otherwise you'll get an error about a read-only filesystem).
 
 TODO:
 - Support MPI (in progress) - vanilla container now runs pw.x but not in parallel, despite the parallel environment being recognized. Need to check the libraries/dependencies (currently are the same 2 as the ollsoc def file)

@@ -2,7 +2,10 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/build-temp-542642333/rootfs/opt/src/q-e-qe-7.6/external/lapack" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/qe_vanilla_7.4/opt/src/q-e-qe-7.4.1/external/devxlib" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/qe_vanilla_7.4/opt/src/q-e-qe-7.4.1/external/lapack" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/qe_vanilla_7.4/opt/src/q-e-qe-7.4.1/external/mbd" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/qe_vanilla_7.4/opt/src/q-e-qe-7.4.1/external/wannier90" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/qe_vanilla_sandbox/opt/src/q-e-qe-7.6/external/devxlib" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/qe_vanilla_sandbox/opt/src/q-e-qe-7.6/external/lapack" vcs="Git" />
   </component>
